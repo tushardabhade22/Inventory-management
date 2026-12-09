@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory Management System</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><strong>StockDesk</strong><span>Inventory Management System</span></header>
+<main>
+<h1>Inventory dashboard</h1>
+<p class="muted">Manage products and monitor stock levels.</p>
+<section class="stats">
+<article><span>Total products</span><strong>{{COUNT}}</strong></article>
+<article><span>Inventory value</span><strong>₹{{VALUE}}</strong></article>
+<article><span>Low stock (below 5)</span><strong>{{LOW}}</strong></article>
+</section>
+<section class="panel">
+<h2>{{TITLE}}</h2>
+{{ERROR}}
+<form method="post" class="fields">
+<label>Product ID<input type="number" name="id" min="1" required value="{{ID}}" {{READONLY}}></label>
+<label>Product name<input name="name" maxlength="100" required value="{{NAME}}"></label>
+<label>Quantity<input type="number" name="quantity" min="0" required value="{{QTY}}"></label>
+<label>Unit price (₹)<input type="number" name="price" min="0" max="1000000000" step="0.01" required value="{{PRICE}}"></label>
+<div class="actions"><button name="action" value="{{ACTION}}">Save product</button><a href="/">Cancel</a></div>
+</form>
+</section>
+<section class="panel">
+<div class="toolbar"><h2>Product inventory</h2><form method="get" class="search"><input aria-label="Search products" name="search" placeholder="Search by name or ID" value="{{SEARCH}}"><button>Search</button><a href="/">Clear</a></form></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Quantity</th><th>Unit price</th><th>Stock value</th><th>Status</th><th>Actions</th></tr></thead><tbody>{{ROWS}}</tbody></table></div>
+</section>
+<p class="muted">Learning project · Data is stored in memory for the current session.</p>
+</main>
+</body></html>
